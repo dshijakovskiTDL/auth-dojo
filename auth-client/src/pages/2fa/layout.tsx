@@ -1,5 +1,5 @@
 import { useTwoFactorUser } from '../../context/2fa-user';
-import AuthLayout, { AuthProtectMode } from '../auth-layout';
+import AuthLayout, { AuthProtectMode } from '../auth-layout-deprecated';
 
 type Props = {
   mode: AuthProtectMode;

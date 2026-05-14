@@ -1,5 +1,5 @@
-export const authTypes = ['Token', 'Session', 'OAuth', '2FA'] as const;
-export type AuthType = (typeof authTypes)[number];
+export const authFlowTypes = ['token', 'session', 'oauth', '2fa'] as const;
+export type AuthFlowType = (typeof authFlowTypes)[number];
 
 export type LoginUser = {
   email: string;
