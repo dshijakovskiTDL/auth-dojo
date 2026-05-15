@@ -9,8 +9,8 @@ import { ValidationMiddleware } from '.';
 export type RegisterUser = v.InferInput<typeof registerSchema>;
 
 const loginSchema = v.object({
-  email: v.pipe(v.string(), v.email()),
-  password: v.string(),
+  email: v.message(v.pipe(v.string(), v.email()), 'Please enter a valid email'),
+  password: v.pipe(v.string()),
 });
 
 const registerSchema = v.object({
@@ -18,31 +18,27 @@ const registerSchema = v.object({
   ...loginSchema.entries,
 });
 
-const registerAuthModeSchema = v.object({
-  authMode: v.picklist(['token', 'session', '2fa']),
-});
-
-const validateRegister = vValidator('json', registerSchema, (result, c) => {
+const validateSignup = vValidator('json', registerSchema, (result, c) => {
   if (!result.success) {
-    return c.json({ error: 'Invalid request' }, 400);
+    return c.json({ error: result.issues[0].message }, 400);
   }
 });
 
-const validateRegisterAuthMode = vValidator(
-  'query',
-  registerAuthModeSchema,
-  (result, c) => {
-    if (!result.success) {
-      return c.json({ error: 'Invalid auth mode' }, 400);
-    }
-  },
-);
+export type LoginError = { errors: { email?: string; password?: string; form?: string } };
 
 const validateCredentials = createMiddleware<ValidationMiddleware>(async (c, next) => {
   const result = v.safeParse(loginSchema, await c.req.json());
+  const loginError: LoginError = { errors: {} };
 
   if (!result.success) {
-    return c.json({ error: 'Invalid request' }, 400);
+    // TODO: Find a cleaner way to map to errors response
+    if (result.issues[0].type == 'email') {
+      loginError.errors.email = result.issues[0].message;
+    } else {
+      loginError.errors.form = 'Invalid request';
+    }
+
+    return c.json(loginError, 400);
   }
 
   const { email, password } = result.output;
@@ -51,14 +47,16 @@ const validateCredentials = createMiddleware<ValidationMiddleware>(async (c, nex
   const user = await database.getCredentialsUserByEmail(email);
 
   if (!user) {
-    return c.json({ error: 'Email is incorrect' }, 401);
+    loginError.errors.email = 'Email is incorrect!';
+    return c.json(loginError, 401);
   }
 
   // 2. Check if password is correct
   const validPassword = await verifyHash(password, user.password!);
 
   if (!validPassword) {
-    return c.json({ error: 'Password is incorrect' }, 401);
+    loginError.errors.password = 'Password is incorrect!';
+    return c.json(loginError, 401);
   }
 
   // Return user from DB
@@ -68,8 +66,7 @@ const validateCredentials = createMiddleware<ValidationMiddleware>(async (c, nex
 });
 
 export const middleware = {
-  validateRegister,
-  validateRegisterAuthMode,
+  validateSignup,
 
   validateCredentials,
 };

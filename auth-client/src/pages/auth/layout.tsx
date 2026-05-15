@@ -1,33 +1,44 @@
-import { Outlet } from 'react-router';
+import { Navigate, Outlet } from 'react-router';
 
-import AuthDojoLogo from '../../components/logo';
+import { useTwoFactorUser } from '../../context/2fa-user';
+import { useOAuthUser } from '../../context/oauth-user';
+import { useSessionUser } from '../../context/session-user';
+import { useTokenUser } from '../../context/token-user';
+import { routes } from '../../utils/routes';
 
 const AuthLayout = () => {
-  return (
-    <div className="grid min-h-dvh grid-rows-[auto_1fr_auto]">
-      <header className="container flex w-full items-center justify-between py-4">
-        <AuthDojoLogo />
+  const tokenUser = useTokenUser();
+  const sessionUser = useSessionUser();
+  const oAuthUser = useOAuthUser();
+  const twoFactorUser = useTwoFactorUser();
 
-        <p className="hidden items-center gap-2 sm:flex">
-          Interactive Auth flow demos{' '}
-          <span
-            aria-hidden="true"
-            className="bg-primary inline-block size-1.5 animate-pulse rounded-full"
-          ></span>
-        </p>
-      </header>
+  if (tokenUser.user) {
+    return <Navigate to={routes.token} />;
+  }
 
-      <main className="container grid place-items-center gap-2">
-        <Outlet />
-      </main>
+  if (sessionUser.user) {
+    return <Navigate to={routes.session} />;
+  }
 
-      <footer className="container py-4 text-center">
-        <p className="text-pretty">
-          Auth Dojo — demonstration purposes only. No real user data is stored.
-        </p>
-      </footer>
-    </div>
+  if (oAuthUser.user) {
+    return <Navigate to={routes.oauth} />;
+  }
+
+  if (twoFactorUser.user) {
+    return <Navigate to={routes.twoFactor} />;
+  }
+
+  const isLoading = [tokenUser, sessionUser, oAuthUser, twoFactorUser].reduce(
+    (acc, usr) => acc || usr.isLoading,
+    false,
   );
+
+  if (isLoading) {
+    //   TODO: Maybe a loading skeleton/spinner?
+    return null;
+  }
+
+  return <Outlet />;
 };
 
 export default AuthLayout;

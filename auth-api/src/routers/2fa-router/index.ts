@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { middleware } from '../shared/middleware';
+import { LoginError, middleware } from '../shared/middleware';
 import { twoFactorMiddleware } from './middleware';
 import { twoFactor } from './2fa';
 
@@ -14,7 +14,9 @@ router.post('/login', middleware.validateCredentials, async (c) => {
     return c.json({ ok: true });
   } catch (e) {
     console.error(e);
-    return c.json({ error: 'Failed to login, please try again' }, 500);
+
+    const error: LoginError = { errors: { form: 'Failed to login, please try again' } };
+    return c.json(error, 500);
   }
 });
 

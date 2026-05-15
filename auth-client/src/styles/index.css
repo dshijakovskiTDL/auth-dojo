@@ -55,6 +55,10 @@ body {
   min-height: 100dvh;
 }
 
+b {
+  @apply font-semibold;
+}
+
 p {
   @apply text-muted-foreground text-sm font-light;
 }
@@ -65,13 +69,9 @@ hr {
 
 a,
 button {
-  @apply outline-ring cursor-pointer;
+  @apply outline-ring cursor-pointer disabled:pointer-events-none!;
 }
 
 button {
-  @apply transition-[colors_scale] active:scale-95;
-}
-
-button[type='submit'] {
-  @apply bg-primary hover:bg-primary-dark focus-visible:bg-primary-dark text-primary-foreground rounded-md px-2 py-3 outline-offset-2;
+  @apply transition-[colors,scale] active:scale-95;
 }

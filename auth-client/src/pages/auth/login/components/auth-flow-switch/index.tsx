@@ -2,7 +2,7 @@ import { ShieldCheck, Cookie, Globe, Smartphone, LucideProps } from 'lucide-reac
 import { ElementRef, KeyboardEvent, ReactNode, useRef } from 'react';
 import { Link } from 'react-router';
 
-import { AuthFlowType } from '../../utils/types';
+import { AuthFlowType } from '../../../../../utils/types';
 
 type AuthFlowTab = {
   id: AuthFlowType;
@@ -91,7 +91,7 @@ const AuthFlowSwitcher = ({ activeTab, onChange }: Props) => {
             className="hover:bg-card hover:text-foreground aria-selected:bg-primary aria-selected:text-background text-muted-foreground flex items-center justify-center gap-1.5 rounded-md p-2 text-center text-xs font-light transition-colors"
           >
             {tab.icon}
-            {tab.title}
+            <span className="sr-only sm:not-sr-only">{tab.title}</span>
           </Link>
         ))}
       </div>

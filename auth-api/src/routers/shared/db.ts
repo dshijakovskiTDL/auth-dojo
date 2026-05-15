@@ -63,21 +63,16 @@ const registerCredentialsUser = async (userData: RegisterUser) => {
   const publicId = Bun.randomUUIDv7();
 
   // 3. Insert into DB
-  const [user] = await db
-    .insert(users)
-    .values({
-      email,
-      firstName,
-      lastName,
+  await db.insert(users).values({
+    email,
+    firstName,
+    lastName,
 
-      publicId,
+    publicId,
 
-      password: hashedPassword,
-      authType: 'credentials',
-    })
-    .returning();
-
-  return toAuthUser(user);
+    password: hashedPassword,
+    authType: 'credentials',
+  });
 };
 
 const registerGoogleUser = async (userData: GoogleUser) => {

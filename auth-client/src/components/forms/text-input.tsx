@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { EyeClosedIcon, EyeIcon } from 'lucide-react';
+import { CircleAlert, EyeClosedIcon, EyeIcon } from 'lucide-react';
 import { ComponentProps, useId, useState } from 'react';
 
 type Props = { label: string; error?: string } & ComponentProps<'input'>;
@@ -16,7 +16,7 @@ const TextInput = ({ label, error, type = 'text', ...props }: Props) => {
   };
 
   return (
-    <div className="relative mb-[1lh] w-full">
+    <div className="pointer-events-none relative mb-[calc(1lh+0.75rem)] w-full *:pointer-events-auto">
       <label htmlFor={props.id} className="space-y-1.5">
         <span className="inline-block">{label}</span>
 
@@ -26,16 +26,21 @@ const TextInput = ({ label, error, type = 'text', ...props }: Props) => {
             type={textType}
             aria-invalid={!!error}
             aria-describedby={`${inputId}-error`}
-            className={clsx('input-field col-span-full row-span-full', props.className, {
-              'pr-15': canTogglePassword,
-            })}
+            placeholder={props.placeholder || ' '}
+            className={clsx(
+              'input-field peer col-span-full row-span-full',
+              props.className,
+              {
+                'pr-15': canTogglePassword,
+              },
+            )}
           />
 
           {canTogglePassword && (
             <button
               type="button"
               onClick={togglePasswordView}
-              className="col-start-2 col-end-3 row-span-full w-fit place-self-end self-stretch rounded-r-lg px-4"
+              className="col-start-2 col-end-3 row-span-full w-fit place-self-end self-stretch rounded-r-lg px-4 peer-placeholder-shown:hidden"
             >
               {textType === 'password' ? (
                 <EyeClosedIcon
@@ -57,11 +62,11 @@ const TextInput = ({ label, error, type = 'text', ...props }: Props) => {
 
       <div id={`${inputId}-error`} className="absolute top-full translate-y-1">
         <p
-          className={clsx('text-error! shadow-error invisible text-xs!', {
+          className={clsx('text-error! shadow-error invisible flex items-center gap-1', {
             visible: !!error,
           })}
         >
-          {error}
+          <CircleAlert size={15} strokeWidth={2} /> {error}
         </p>
       </div>
     </div>

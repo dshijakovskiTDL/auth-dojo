@@ -19,25 +19,29 @@
 
 /* Form utilities */
 @utility input-field {
-  @apply border-input text-foreground w-full rounded-lg border px-2.5 py-3 text-sm transition-[border-color_box-shadow] outline-none placeholder:font-light;
+  @apply border-input text-foreground w-full rounded-lg border px-2.5 py-3 text-sm transition-[border-color,box-shadow] outline-none placeholder:font-light;
 
   box-shadow: 0 0 0 3px transparent;
 
   &:focus {
     @apply border-primary;
 
-    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.3);
+  }
+
+  &:disabled {
+    @apply bg-muted-foreground/10 pointer-events-none!;
   }
 
   &[aria-invalid='true'] {
     @apply border-error;
 
-    box-shadow: 0 0 0 3px rgba(163, 22, 74, 0.12);
+    box-shadow: 0 0 0 3px rgba(163, 22, 74, 0.3);
   }
 }
 
 @utility oauth-button {
-  @apply text-foreground bg-card border-border-col flex w-full items-center justify-center gap-2.5 rounded-md border-[1.5px] px-2.5 py-3 text-sm font-medium transition-colors;
+  @apply text-foreground bg-card border-border-col flex w-full items-center justify-center gap-2.5 rounded-lg border-[1.5px] px-2.5 py-2.5 text-sm font-medium;
 
   &:hover,
   &:focus-visible {
@@ -45,6 +49,10 @@
   }
 
   &:disabled {
-    @apply bg-muted-foreground/20! *:fill-muted-foreground pointer-events-none!;
+    @apply bg-muted-foreground/10! border-muted-foreground/30 *:fill-muted-foreground pointer-events-none!;
   }
+}
+
+@utility submit-btn {
+  @apply bg-primary hover:bg-primary-dark disabled:bg-primary-dark! focus-visible:bg-primary-dark text-primary-foreground grid w-full place-items-center rounded-lg px-2 py-3 outline-offset-2 [grid-template-areas:'stack'] *:[grid-area:stack] disabled:pointer-events-auto;
 }
