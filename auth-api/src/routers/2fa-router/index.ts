@@ -30,7 +30,7 @@ router.post('/verify', twoFactorMiddleware.validateCodeVerifier, async (c) => {
     return c.json(user);
   } catch (e) {
     console.error(e);
-    return c.json({ error: 'Invalid verification' }, 401);
+    return c.json({ error: (e as Error).message || 'Invalid verification' }, 401);
   }
 });
 

@@ -78,7 +78,7 @@ const AuthFlowDetails = ({ authFlow }: Props) => {
               fully established after both factors are verified.
             </>
           }
-          info="Two-factor - Email based (10 minute window)."
+          info="Email based - 10 minute window."
         />
       )}
     </>

@@ -11,7 +11,7 @@ redis-remove:
 	docker compose -f docker-compose.redis.yml down -v
 
 api-dev:
-	cd auth-api && bun dev
+	make redis-dev && cd auth-api && bun dev
 
 client-dev:
 	cd auth-client && bun dev

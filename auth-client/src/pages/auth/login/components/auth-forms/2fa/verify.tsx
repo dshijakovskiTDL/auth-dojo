@@ -1,8 +1,10 @@
 import clsx from 'clsx';
 import { ArrowLeft, RefreshCcw } from 'lucide-react';
-import { ElementRef, FormEvent, useRef } from 'react';
+import { FormEvent, useRef } from 'react';
 
-import ErrorMessage from '../../../../../../components/forms/error-message';
+import TwoFactorCodeInput, {
+  TwoFactorCodeInputHandle,
+} from '../../../../../../components/forms/2fa-code';
 import SubmitButton from '../../../../../../components/forms/submit-button';
 import { useResendCode } from '../../../../../../hooks/2fa/use-resend';
 import { useVerify2fa } from '../../../../../../hooks/2fa/use-verify';
@@ -14,18 +16,16 @@ type Props = {
 
 const TwoFactorVerifyForm = ({ email, backToLogin }: Props) => {
   const verify = useVerify2fa();
-
   const resend = useResendCode();
 
-  const formRef = useRef<ElementRef<'form'>>(null);
+  const codeRef = useRef<TwoFactorCodeInputHandle>(null);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
-    if (!formRef.current) return;
+    if (!codeRef.current) return;
 
-    const data = new FormData(formRef.current);
-    const code = data.get('code') as string;
+    const code = codeRef.current.value();
 
     verify.mutate({ code });
   };
@@ -45,17 +45,10 @@ const TwoFactorVerifyForm = ({ email, backToLogin }: Props) => {
         </p>
       </div>
 
-      <form
-        ref={formRef}
-        noValidate
-        onSubmit={handleSubmit}
-        className="grid place-items-center gap-5"
-      >
-        <p>TODO: 2FA Verify code input</p>
+      <form noValidate onSubmit={handleSubmit} className="grid place-items-center gap-5">
+        <TwoFactorCodeInput ref={codeRef} error={verify.error?.message} />
 
         <SubmitButton loading={verify.isPending}>Verify & Sign in</SubmitButton>
-
-        {verify.error && <ErrorMessage>{verify.error.message}</ErrorMessage>}
       </form>
 
       <div className="flex items-center justify-between gap-4">
