@@ -1,11 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router';
 
 import { AuthRoute, getApiUrl } from '../utils/api';
 
 export const useLogout = (authRoute: AuthRoute) => {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
 
   const { mutate } = useMutation({
     mutationFn: async () => {
@@ -25,8 +23,6 @@ export const useLogout = (authRoute: AuthRoute) => {
       if (!success) return;
 
       queryClient.setQueryData([authRoute, 'me'], null);
-
-      navigate(`/${authRoute}/login`);
     },
   });
 

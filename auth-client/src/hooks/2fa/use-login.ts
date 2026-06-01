@@ -1,12 +1,10 @@
 import { useMutation } from '@tanstack/react-query';
-import { useNavigate } from 'react-router';
 
 import { getApiUrl } from '../../utils/api';
+import { LoginError } from '../../utils/errors';
 
-export const useLogin2fa = () => {
-  const navigate = useNavigate();
-
-  return useMutation<boolean, Error, { email: string; password: string }>({
+export const useLogin2fa = (onSuccess: (email: string) => void) => {
+  return useMutation<string, LoginError, { email: string; password: string }>({
     mutationFn: async (body) => {
       const response = await fetch(getApiUrl('2fa', 'login'), {
         method: 'POST',
@@ -15,17 +13,17 @@ export const useLogin2fa = () => {
       });
 
       if (!response.ok) {
-        const { error } = (await response.json()) as { error: string };
-        throw new Error(error);
+        const loginError = (await response.json()) as LoginError;
+        throw new LoginError(loginError);
       }
 
-      return true;
+      return body.email;
     },
 
-    onSettled: (success) => {
-      if (!success) return;
+    onSettled: (email) => {
+      if (!email) return;
 
-      navigate('/2fa/verify');
+      onSuccess(email);
     },
   });
 };

@@ -1,81 +1,48 @@
-import { Route, Routes } from 'react-router';
+import { Navigate, Route, Routes } from 'react-router';
 
-import Dashboard from './components/dashboard';
-import Footer from './components/footer';
-import Header from './components/header';
-import OAuthForm from './components/login/oauth-login-form';
-import SignUpForm from './components/signup-form';
-import TwoFactorLayout from './pages/2fa/layout';
-import TwoFactorLogin from './pages/2fa/login';
-import TwoFactorVerify from './pages/2fa/verify';
-import TwoFactorVerifyLayout from './pages/2fa/verify-layout';
-import Homepage from './pages/home';
-import OAuthLayout from './pages/oauth/layout';
-import SessionLayout from './pages/session/layout';
-import SessionLogin from './pages/session/login';
-import TokensLayout from './pages/tokens/layout';
-import TokenLogin from './pages/tokens/login';
+import AuthLayout from './pages/auth/layout';
+import LoginPage from './pages/auth/login';
+import SignUpPage from './pages/auth/signup';
+import TwoFactorDashboard from './pages/dashboards/2fa';
+import TwoFactorLayout from './pages/dashboards/2fa/layout';
+import OAuthDashboard from './pages/dashboards/oauth';
+import OAuthLayout from './pages/dashboards/oauth/layout';
+import SessionDashboard from './pages/dashboards/session';
+import SessionLayout from './pages/dashboards/session/layout';
+import TokenDashboard from './pages/dashboards/token';
+import TokenLayout from './pages/dashboards/token/layout';
+import { routes } from './utils/routes';
+
+// TODO: Add route splitting
 
 function App() {
   return (
-    <div className="grid h-dvh grid-rows-[auto_1fr_auto]">
-      <Header />
+    <Routes>
+      <Route element={<AuthLayout />}>
+        <Route path="login" element={<LoginPage />}></Route>
+        <Route path="signup" element={<SignUpPage />}></Route>
 
-      <main className="container mx-auto grid place-content-center py-10">
-        <Routes>
-          <Route path="token">
-            <Route element={<TokensLayout mode="auth" />}>
-              <Route index element={<Dashboard authRoute="token" />} />
-            </Route>
+        {/* TODO: Add verify page */}
+      </Route>
 
-            <Route element={<TokensLayout mode="no-auth" />}>
-              <Route path="login" element={<TokenLogin />} />
-              <Route path="signup" element={<SignUpForm authRoute="token" />} />
-            </Route>
-          </Route>
+      <Route path="token" element={<TokenLayout />}>
+        <Route index element={<TokenDashboard />} />
+      </Route>
 
-          <Route path="session">
-            <Route element={<SessionLayout mode="auth" />}>
-              <Route index element={<Dashboard authRoute="session" />} />
-            </Route>
+      <Route path="session" element={<SessionLayout />}>
+        <Route index element={<SessionDashboard />} />
+      </Route>
 
-            <Route element={<SessionLayout mode="no-auth" />}>
-              <Route path="login" element={<SessionLogin />} />
-              <Route path="signup" element={<SignUpForm authRoute="session" />} />
-            </Route>
-          </Route>
+      <Route path="oauth" element={<OAuthLayout />}>
+        <Route index element={<OAuthDashboard />} />
+      </Route>
 
-          <Route path="oauth">
-            <Route element={<OAuthLayout mode="auth" />}>
-              <Route index element={<Dashboard authRoute="oauth" />} />
-            </Route>
+      <Route path="2fa" element={<TwoFactorLayout />}>
+        <Route index element={<TwoFactorDashboard />} />
+      </Route>
 
-            <Route element={<OAuthLayout mode="no-auth" />}></Route>
-            <Route path="login" element={<OAuthForm />} />
-          </Route>
-
-          <Route path="2fa">
-            <Route element={<TwoFactorLayout mode="auth" />}>
-              <Route index element={<Dashboard authRoute="2fa" />} />
-            </Route>
-
-            <Route element={<TwoFactorLayout mode="no-auth" />}>
-              <Route path="login" element={<TwoFactorLogin />} />
-
-              <Route element={<TwoFactorVerifyLayout />}>
-                <Route path="verify" element={<TwoFactorVerify />} />
-              </Route>
-
-              <Route path="signup" element={<SignUpForm authRoute="2fa" />} />
-            </Route>
-          </Route>
-
-          <Route path="/" element={<Homepage />} />
-        </Routes>
-      </main>
-
-      <Footer />
-    </div>
+      <Route path="/" element={<Navigate to={routes.login} />} />
+    </Routes>
   );
 }
 

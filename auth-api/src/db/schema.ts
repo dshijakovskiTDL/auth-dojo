@@ -10,10 +10,10 @@ export const users = sqliteTable('users', {
   avatarUrl: text(),
 
   password: text(), // null for OAuth users
-  authType: text().$type<'credentials' | 'oauth'>().notNull(), // 'credentials' | 'oauth'
+  authType: text().$type<'credentials' | 'oauth'>().notNull(),
 
   // OAuth only
-  provider: text().$type<'google' | 'github' | 'facebook' | 'twitter' | 'linkedin'>(), // 'google' | 'github' | 'facebook' | 'twitter' | 'linkedin' | null
+  provider: text().$type<'google' | 'github' | 'facebook' | 'twitter' | 'linkedin'>(),
   providerId: text(), // provider's user ID | null
 });
 

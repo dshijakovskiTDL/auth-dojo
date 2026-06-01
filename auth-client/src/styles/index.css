@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@import 'tailwindcss';
+@import './utilities.css';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-primary: #16a34a;
+  --color-primary-foreground: #fff;
+  --color-primary-light: #22c55e;
+  --color-primary-dark: #15803d;
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #475569;
+  --color-accent: #dcfce7;
+  --color-accent-foreground: #14532d;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #4b5668;
+  --color-card: #fff;
+  --color-card-foreground: #0f172a;
+  --color-border-col: #e2e8f0;
+  --color-input: #bfccde;
+  --color-ring: #16a34a;
+
+  --radius: 10px;
+
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+
+  --color-error: #dc2626;
+  --error-bg: #fee2e2;
+
+  --color-info: #2563eb;
+  --color-info-bg: #dbeafe;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+@utility shadow-elevated {
+  --tw-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 8px 32px rgba(0, 0, 0, 0.1);
+  --tw-shadow-colored:
+    0 0 0 1px var(--tw-shadow-color), 0 8px 32px var(--tw-shadow-color);
+}
+
+body {
+  background: linear-gradient(135deg, #f0fdf4, #f8fafc 40%, #eff6ff);
+  min-height: 100dvh;
+}
+
+b {
+  @apply font-semibold;
+}
+
+p {
+  @apply text-muted-foreground text-sm font-light;
+}
+
+hr {
+  @apply border-muted-foreground/15;
+}
+
+a,
+button {
+  @apply outline-ring cursor-pointer disabled:pointer-events-none!;
+}
+
+button {
+  @apply transition-[colors,scale] active:scale-95;
+}

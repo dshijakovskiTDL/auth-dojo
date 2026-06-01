@@ -8,10 +8,10 @@ import { sessionRouter } from './routers/session-router';
 import { oAuthRouter } from './routers/oauth-router';
 import { middleware } from './routers/shared/middleware';
 import { database } from './routers/shared/db';
-import { tokens } from './routers/token-router/tokens';
-import { sessions } from './routers/session-router/sessions';
 import { twoFactorRouter } from './routers/2fa-router';
+
 import { env } from './env';
+import { demoCredentials } from './db/demo-credentials';
 
 const app = new Hono();
 
@@ -21,34 +21,23 @@ app.get('/', (c) => {
   return c.json({ message: 'Hello from the Auth Dojo API!' });
 });
 
-app.post(
-  '/signup',
-  middleware.validateRegisterAuthMode,
-  middleware.validateRegister,
-  async (c) => {
-    const userData = c.req.valid('json');
+app.get('/demo-credentials', (c) => {
+  return c.json(demoCredentials);
+});
 
-    try {
-      const user = await database.registerCredentialsUser(userData);
+app.post('/signup', middleware.validateSignup, async (c) => {
+  const userData = c.req.valid('json');
 
-      const { authMode } = c.req.valid('query');
+  try {
+    await database.registerCredentialsUser(userData);
 
-      if (authMode === 'token') {
-        await tokens.loginUser(c, user);
-      } else if (authMode === 'session') {
-        await sessions.loginUser(c, user);
-      } else if (authMode === '2fa') {
-        // No login - need to go through 2FA steps
-      }
+    return c.json({ ok: true });
+  } catch (e) {
+    console.error(e);
 
-      return c.json(user);
-    } catch (e) {
-      console.error(e);
-
-      return c.json({ error: 'Failed to register user!' }, 500);
-    }
-  },
-);
+    return c.json({ error: 'Failed to register user!' }, 500);
+  }
+});
 
 app.route('/token', tokensRouter);
 

@@ -1,6 +1,7 @@
 import { users } from './schema';
 import { db } from '.';
 import { hashPassword } from '../routers/shared/utils';
+import { demoCredentials } from './demo-credentials';
 
 type User = typeof users.$inferInsert;
 
@@ -28,6 +29,14 @@ const mockUsers: User[] = [
     password: await hashPassword('tester3'),
     firstName: 'Tester',
     lastName: 'Three',
+  },
+  {
+    publicId: Bun.randomUUIDv7(),
+    authType: 'credentials',
+    email: demoCredentials.email,
+    password: await hashPassword(demoCredentials.password),
+    firstName: 'Demo',
+    lastName: 'User',
   },
 ];
 

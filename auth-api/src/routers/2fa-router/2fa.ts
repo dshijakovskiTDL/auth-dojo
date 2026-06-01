@@ -102,9 +102,9 @@ const verifyLogin = async (c: Context, code: string) => {
   const { hashedOtpCode, userId } = entry;
 
   // Verify OTP Code
-  const validOtpCode = verifyHash(code, hashedOtpCode);
+  const validOtpCode = await verifyHash(code, hashedOtpCode);
   if (!validOtpCode) {
-    throw new Error('Invalid OTP code');
+    throw new Error('Invalid 2FA code');
   }
 
   // Clear pre-auth state as its finished
